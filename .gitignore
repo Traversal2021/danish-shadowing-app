@@ -1,0 +1,30 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local environment
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+
+# Flask / local runtime
+instance/
+temp/
+
+# whisper.cpp and local models
+models/
+engine/whisper.cpp/
+engine/whisper.cpp/build/
+engine/whisper.cpp/build-*/
+engine/whisper.cpp/models/ggml-*.bin
+
+# Tooling and OS files
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+Thumbs.db
+.vscode/

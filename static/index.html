@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Danish Shadowing</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <h1>丹麦语逐句影子跟读</h1>
+          <p id="appStatus">正在读取课程...</p>
+        </div>
+        <label class="course-picker">
+          <span>课程</span>
+          <select id="courseSelect"></select>
+        </label>
+      </header>
+
+      <section class="panel">
+        <div class="sentence-header">
+          <span id="courseMeta">未选择课程</span>
+          <span class="sentence-info">
+            <span id="sentenceTime">--</span>
+            <strong id="sentenceCounter">0 / 0</strong>
+          </span>
+        </div>
+
+        <div id="sentenceText" class="sentence-text">请选择课程</div>
+
+        <div class="sentence-controls">
+          <div class="toolbar">
+            <button id="startPracticeBtn" class="primary-button" type="button">开始练习</button>
+            <button id="prevBtn" type="button">上一句</button>
+            <button id="replayBtn" type="button">重播当前句</button>
+            <button id="nextBtn" type="button">下一句</button>
+
+            <label class="speed-control">
+              <span>速度</span>
+              <select id="speedSelect">
+                <option value="0.75">0.75x</option>
+                <option value="1" selected>1.0x</option>
+                <option value="1.25">1.25x</option>
+              </select>
+            </label>
+          </div>
+
+          <p class="shortcut-hint">空格：重播 ｜ ←：上一句 ｜ →：下一句</p>
+        </div>
+
+        <audio id="audioPlayer" preload="metadata"></audio>
+      </section>
+
+      <section class="panel grid-panel">
+        <div>
+          <h2>录音</h2>
+          <div class="toolbar">
+            <button id="startRecordBtn" type="button">开始录音</button>
+            <button id="rerecordBtn" type="button" disabled>重新录制</button>
+            <button id="checkPronunciationBtn" type="button" disabled>检查发音</button>
+          </div>
+          <p id="recordingStatus" class="muted">尚未录音</p>
+          <audio id="recordingPlayer" class="recording-player" controls hidden></audio>
+        </div>
+
+        <div>
+          <h2>识别结果</h2>
+          <p id="engineMessage" class="muted">等待检查</p>
+          <div id="recognizedText" class="recognized-text"></div>
+        </div>
+      </section>
+
+      <section id="comparisonPanel" class="panel" hidden>
+        <h2>逐词对比</h2>
+        <div id="expectedWords" class="word-row"></div>
+        <div class="extra-block">
+          <strong>多读：</strong>
+          <span id="extraWords">无</span>
+        </div>
+      </section>
+
+      <section class="panel grid-panel">
+        <label>
+          <h2>当前句备注</h2>
+          <textarea id="sentenceNote" rows="6"></textarea>
+        </label>
+
+        <label>
+          <h2>整篇备注</h2>
+          <textarea id="articleNote" rows="6"></textarea>
+        </label>
+
+        <button id="saveNotesBtn" class="save-button" type="button">保存备注</button>
+      </section>
+    </main>
+
+    <script src="/static/script.js"></script>
+  </body>
+</html>
